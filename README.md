@@ -1,4 +1,4 @@
-# Student Success Prediction System
+﻿# Student Success Prediction System
 
 **Student:** Angel Gai Lueth Wei
 **Institution:** Dimmunity Computing Academy
@@ -24,10 +24,14 @@ The data came from two Portuguese secondary schools, not from
 South Sudan or Dimmunity Computing Academy. The model must be
 validated and retrained with local data before any real use.
 
+The raw dataset CSV is not stored in this repository. Download it
+from the UCI page above and place it at `data/student-mat.csv`
+before running the data-checking or training scripts.
+
 ### Model inputs
 
-- `G1` - first period grade (0 to 20)
-- `studytime` - weekly study time level (1 to 4)
+- `G1` - first-period grade (0 to 20)
+- `studytime` - weekly study-time level (1 to 4)
 - `failures` - number of past class failures
 - `absences` - number of school absences
 - `internet` - internet access at home (yes or no)
@@ -47,43 +51,73 @@ for early prediction. Sex, school, address, family background,
 romantic relationship and alcohol columns are also not used,
 for fairness and privacy.
 
-## How it will work
+## Model results
 
-1. Student data is prepared and documented.
-2. A scikit-learn model is trained and evaluated.
-3. The model is saved as a versioned pipeline with joblib.
-4. A FastAPI service returns a prediction through an API.
-5. The service is containerised with Docker and deployed online.
-6. Monitoring and drift checks show when the model needs retraining.
+Logistic Regression and Random Forest were compared on an 80/20
+stratified train/test split (316 training rows, 79 testing rows).
+
+Selected model: **Logistic Regression**
+
+- Accuracy: 0.7975
+- ROC-AUC: 0.8908
+- Need-support precision: 0.6389
+- Need-support recall: 0.8846
+- Need-support F1: 0.7419
+- Confusion matrix: `[[23, 3], [13, 40]]`
+
+Full metrics are in `reports/model_metrics.json`.
+The trained pipeline is saved at `models/student_success_model.joblib`
+and is included in this repository so CI and the cloud Docker
+build can load the same model.
+
+## API endpoints
+
+- `GET /` - service information
+- `GET /health` - health check and model-loaded status
+- `GET /model-info` - training metrics and selected model
+- `GET /metrics` - prediction counts since the service started
+- `POST /predict` - student prediction with probabilities,
+  risk level, recommendation and human-decision flag
+- `GET /docs` - interactive API documentation
+
+## Run locally
+
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    python scripts\check_data.py
+    python scripts\train_model.py
+    python -m pytest -q
+    python -m uvicorn app.main:app --reload --port 8000
+
+Then open `http://127.0.0.1:8000/docs`.
+
+## Docker
+
+    docker build -t student-success-prediction-system:1.0.0 .
+    docker run -p 8001:8000 student-success-prediction-system:1.0.0
+
+Then open `http://127.0.0.1:8001/docs`.
+In the cloud, the container listens on the `PORT` environment
+variable provided by the platform.
+
+## CI/CD
+
+GitHub Actions runs on every push to `main` and on pull requests.
+It installs the dependencies, runs the automated tests, and builds
+the Docker image. See `.github/workflows/ci.yml`.
 
 ## Project structure
 
 - `app/` - FastAPI prediction service
-- `data/` - student dataset
+- `data/` - local dataset folder, CSV files are not uploaded
 - `docs/` - model card and security, privacy and fairness review
 - `models/` - saved trained model
-- `reports/` - monitoring and drift reports
-- `scripts/` - training and drift scripts
+- `reports/` - model metrics, monitoring and drift reports
+- `scripts/` - data checking, training and drift scripts
 - `tests/` - automated tests
+- `Dockerfile` - container image definition
 - `requirements.txt` - exact library versions
-- `.gitignore` - files Git must not upload to GitHub
-
-## Files Git must not upload
-
-The separate `.gitignore` file tells Git not to upload:
-
-- `.venv/` - the virtual environment
-- `__pycache__/` and `*.pyc` - Python cache files
-- `.pytest_cache/` - test cache files
-- `.env` - secret settings and API keys
-- `data/*.csv` - student data files
-- `models/*.joblib` - saved model files
-
-## Run locally
-
-Activate the virtual environment, install the libraries from
-`requirements.txt`, train the model, then start the API with uvicorn.
-Full commands will be added as each part is built.
 
 ## Responsible use
 
@@ -94,4 +128,6 @@ Full commands will be added as each part is built.
 
 ## Status
 
-In progress - built step by step from scratch.
+Local service, automated tests, Docker image definition and
+GitHub Actions CI are working. Cloud deployment, monitoring
+dashboard, drift report, model card and final report are in progress.
