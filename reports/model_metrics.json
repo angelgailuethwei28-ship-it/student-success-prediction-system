@@ -1,0 +1,63 @@
+{
+  "dataset": "data\\student-mat.csv",
+  "rows": 395,
+  "training_rows": 316,
+  "testing_rows": 79,
+  "features": [
+    "G1",
+    "studytime",
+    "failures",
+    "absences",
+    "internet",
+    "famsup",
+    "schoolsup",
+    "paid",
+    "higher",
+    "health"
+  ],
+  "target": "student_success = 1 if G3 >= 10, otherwise 0",
+  "selection_rule": "Highest F1 score for class 0 (may need support)",
+  "selected_model": "logistic_regression",
+  "results": {
+    "logistic_regression": {
+      "accuracy": 0.7974683544303798,
+      "roc_auc": 0.8907837445573296,
+      "need_support_precision": 0.6388888888888888,
+      "need_support_recall": 0.8846153846153846,
+      "need_support_f1": 0.7419354838709677,
+      "success_precision": 0.9302325581395349,
+      "success_recall": 0.7547169811320755,
+      "success_f1": 0.8333333333333334,
+      "confusion_matrix": [
+        [
+          23,
+          3
+        ],
+        [
+          13,
+          40
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.759493670886076,
+      "roc_auc": 0.8675616835994193,
+      "need_support_precision": 0.6129032258064516,
+      "need_support_recall": 0.7307692307692307,
+      "need_support_f1": 0.6666666666666666,
+      "success_precision": 0.8541666666666666,
+      "success_recall": 0.7735849056603774,
+      "success_f1": 0.8118811881188119,
+      "confusion_matrix": [
+        [
+          19,
+          7
+        ],
+        [
+          12,
+          41
+        ]
+      ]
+    }
+  }
+}
