@@ -1,8 +1,16 @@
-﻿# Student Success Prediction System
+# Student Success Prediction System
 
 **Student:** Angel Gai Lueth Wei
 **Institution:** Dimmunity Computing Academy
 **Course:** AI Model Deployment Capstone
+
+## Live demo
+
+- Live service: https://student-success-prediction-system-33pg.onrender.com
+- API documentation: https://student-success-prediction-system-33pg.onrender.com/docs
+- Health check: https://student-success-prediction-system-33pg.onrender.com/health
+
+The service is deployed on Render from the GitHub main branch using the project Dockerfile. Render auto-deploys new commits to main. The free instance may sleep after inactivity, so open the health check first and wait for it to wake before a demo.
 
 ## Purpose
 
@@ -128,6 +136,4 @@ the Docker image. See `.github/workflows/ci.yml`.
 
 ## Status
 
-Local service, automated tests, Docker image definition and
-GitHub Actions CI are working. Cloud deployment, monitoring
-dashboard, drift report, model card and final report are in progress.
+Local service, automated tests, Docker image definition, GitHub Actions CI and Render cloud deployment are working. Monitoring dashboard, drift report, model card and final report are in progress.
