@@ -8,7 +8,8 @@
 
 - Live service: https://student-success-prediction-system-33pg.onrender.com
 - API documentation: https://student-success-prediction-system-33pg.onrender.com/docs
-- Health check: https://student-success-prediction-system-33pg.onrender.com/health
+- Health check: https://student-success-prediction-system-33pg.onrender.com/health
+- Monitoring dashboard: https://student-success-prediction-system-33pg.onrender.com/dashboard
 
 The service is deployed on Render from the GitHub main branch using the project Dockerfile. Render auto-deploys new commits to main. The free instance may sleep after inactivity, so open the health check first and wait for it to wake before a demo.
 
@@ -136,4 +137,4 @@ the Docker image. See `.github/workflows/ci.yml`.
 
 ## Status
 
-Local service, automated tests, Docker image definition, GitHub Actions CI and Render cloud deployment are working. Monitoring dashboard, drift report, model card and final report are in progress.
+Local service, automated tests, Docker image definition, GitHub Actions CI and Render cloud deployment are working. Monitoring dashboard and drift report are complete. Model card and final report are in progress.

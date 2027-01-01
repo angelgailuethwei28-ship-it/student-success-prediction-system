@@ -1,15 +1,17 @@
-﻿from pathlib import Path
+from pathlib import Path
 from typing import Literal
 import json
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 MODEL_PATH = BASE_DIR / "models" / "student_success_model.joblib"
 METRICS_PATH = BASE_DIR / "reports" / "model_metrics.json"
+DASHBOARD_PATH = BASE_DIR / "reports" / "monitoring_dashboard.html"
 
 FEATURES = [
     "G1",
@@ -94,6 +96,12 @@ def model_info():
         return {"message": "Model metrics file not found."}
     return json.loads(METRICS_PATH.read_text(encoding="utf-8"))
 
+
+@app.get("/dashboard")
+def dashboard():
+    if not DASHBOARD_PATH.exists():
+        return {"message": "Monitoring dashboard not found."}
+    return FileResponse(DASHBOARD_PATH, media_type="text/html")
 
 @app.get("/metrics")
 def metrics():

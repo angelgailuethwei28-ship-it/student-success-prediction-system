@@ -90,3 +90,9 @@ def test_metrics():
     assert "need_support_predictions" in data
     assert "success_predictions" in data
     assert "average_success_probability" in data
+
+
+def test_dashboard():
+    response = client.get("/dashboard")
+    assert response.status_code == 200
+    assert "Monitoring Dashboard" in response.text

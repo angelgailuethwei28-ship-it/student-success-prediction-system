@@ -1,0 +1,149 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Success Prediction System - Monitoring Dashboard</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #eef4fb; color: #17233b; }
+  header { background: linear-gradient(135deg, #174ea6, #0b7a75); color: white; padding: 34px 24px; }
+  header h1 { margin: 0 0 8px; font-size: 34px; }
+  header p { margin: 0; max-width: 900px; line-height: 1.55; }
+  main { max-width: 1120px; margin: 24px auto; padding: 0 18px 36px; }
+  .card { background: white; border-radius: 18px; padding: 24px; margin: 20px 0; box-shadow: 0 8px 28px rgba(20,40,80,.12); }
+  h2 { color: #174ea6; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .metric { background: #f4f7fb; border: 1px solid #dbe5f2; border-radius: 14px; padding: 16px; }
+  .metric span { display: block; color: #5b6b82; font-size: 14px; margin-bottom: 7px; }
+  .metric strong { font-size: 25px; }
+  .stable { color: #137333; }
+  .watch { color: #b06000; }
+  .alert { color: #b3261e; }
+  .badge { border-radius: 999px; padding: 4px 10px; background: #eef3ff; font-weight: bold; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { padding: 10px; border-bottom: 1px solid #e5eaf2; text-align: left; }
+  th { background: #174ea6; color: white; }
+  .bar { width: 150px; height: 12px; background: #e5eaf2; border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; }
+  .bar .stable { background: #22a35a; }
+  .bar .watch { background: #f59e0b; }
+  .bar .alert { background: #d93025; }
+  a { color: #174ea6; font-weight: bold; }
+  .note { border-left: 6px solid #0b7a75; background: #eaf7f5; padding: 15px 18px; border-radius: 12px; line-height: 1.55; }
+  li { margin: 8px 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Student Success Prediction System</h1>
+  <p>Monitoring dashboard for the AI Model Deployment capstone. The system flags students who may need early academic support. A human always makes the final decision, and predictions must never be used to punish a student.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Live deployment</h2>
+    <p><a href="https://student-success-prediction-system-33pg.onrender.com">Live service</a> |
+       <a href="https://student-success-prediction-system-33pg.onrender.com/docs">API documentation</a> |
+       <a href="https://student-success-prediction-system-33pg.onrender.com/health">Health check</a> |
+       <a href="https://student-success-prediction-system-33pg.onrender.com/model-info">Model information</a> |
+       <a href="https://student-success-prediction-system-33pg.onrender.com/metrics">Prediction metrics</a></p>
+    <p class="note">Deployment route: GitHub push, GitHub Actions CI, Docker build, Render auto-deploy. The free Render instance may sleep after inactivity, so open the health check before a demo and wait for it to wake.</p>
+  </section>
+
+  <section class="card">
+    <h2>Model performance</h2>
+    <div class="grid">
+      <div class="metric"><span>Selected model</span><strong>Logistic Regression</strong></div>
+      <div class="metric"><span>Accuracy</span><strong>79.75%</strong></div>
+      <div class="metric"><span>ROC-AUC</span><strong>0.8908</strong></div>
+      <div class="metric"><span>Need-support recall</span><strong>88.46%</strong></div>
+      <div class="metric"><span>Need-support F1</span><strong>0.7419</strong></div>
+      <div class="metric"><span>Training rows</span><strong>316</strong></div>
+      <div class="metric"><span>Testing rows</span><strong>79</strong></div>
+    </div>
+    <p>Confusion matrix: <strong>[[23, 3], [13, 40]]</strong>. The model found 23 of 26 students who needed support in the held-out test data.</p>
+  </section>
+
+  <section class="card">
+    <h2>Drift thresholds</h2>
+    <p><span class="badge stable">stable</span> PSI below 0.10 &nbsp;
+       <span class="badge watch">watch</span> PSI 0.10 to 0.25 &nbsp;
+       <span class="badge alert">drift alert</span> PSI above 0.25</p>
+    <p>PSI means Population Stability Index. It compares the distribution of each current input with the training reference distribution.</p>
+  </section>
+
+  
+    <section class="card">
+      <h2>Held-out test data</h2>
+      <div class="grid">
+        <div class="metric"><span>Overall status</span><strong class="stable">stable</strong></div>
+        <div class="metric"><span>Maximum PSI</span><strong>0.088</strong></div>
+        <div class="metric"><span>Current rows</span><strong>79</strong></div>
+        <div class="metric"><span>Missing inputs</span><strong>0</strong></div>
+        <div class="metric"><span>Average success probability</span><strong>55.69%</strong></div>
+        <div class="metric"><span>Need-support rate</span><strong>45.57%</strong></div>
+        <div class="metric"><span>High-risk rate</span><strong>43.04%</strong></div>
+      </div>
+      <p><strong>Alert features:</strong> none</p>
+      <p><strong>Watch features:</strong> none</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Reference</th><th>Current</th><th>PSI</th><th>PSI bar</th><th>Status</th></tr></thead>
+        <tbody><tr><td>G1</td><td>10.9399</td><td>10.7848</td><td>0.0062</td><td><div class='bar'><span class='stable' style='width:2.5%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>studytime</td><td>2.038</td><td>2.0253</td><td>0.0112</td><td><div class='bar'><span class='stable' style='width:4.5%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>failures</td><td>0.3323</td><td>0.3418</td><td>0.0261</td><td><div class='bar'><span class='stable' style='width:10.4%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>absences</td><td>5.538</td><td>6.3924</td><td>0.0446</td><td><div class='bar'><span class='stable' style='width:17.8%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>internet</td><td>0.8323</td><td>0.8354</td><td>0.0001</td><td><div class='bar'><span class='stable' style='width:0.0%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>famsup</td><td>0.6234</td><td>0.5696</td><td>0.012</td><td><div class='bar'><span class='stable' style='width:4.8%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>schoolsup</td><td>0.1329</td><td>0.1139</td><td>0.0033</td><td><div class='bar'><span class='stable' style='width:1.3%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>paid</td><td>0.4873</td><td>0.3418</td><td>0.088</td><td><div class='bar'><span class='stable' style='width:35.2%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>higher</td><td>0.9399</td><td>0.9873</td><td>0.0763</td><td><div class='bar'><span class='stable' style='width:30.5%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>health</td><td>3.5665</td><td>3.5063</td><td>0.0061</td><td><div class='bar'><span class='stable' style='width:2.4%'></span></div></td><td><span class='badge stable'>stable</span></td></tr></tbody>
+      </table>
+      </div>
+    </section>
+    
+
+    <section class="card">
+      <h2>Simulated drift scenario (not real students)</h2>
+      <div class="grid">
+        <div class="metric"><span>Overall status</span><strong class="alert">drift alert</strong></div>
+        <div class="metric"><span>Maximum PSI</span><strong>4.5734</strong></div>
+        <div class="metric"><span>Current rows</span><strong>79</strong></div>
+        <div class="metric"><span>Missing inputs</span><strong>0</strong></div>
+        <div class="metric"><span>Average success probability</span><strong>54.97%</strong></div>
+        <div class="metric"><span>Need-support rate</span><strong>44.3%</strong></div>
+        <div class="metric"><span>High-risk rate</span><strong>41.77%</strong></div>
+      </div>
+      <p><strong>Alert features:</strong> studytime, absences, internet</p>
+      <p><strong>Watch features:</strong> none</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Reference</th><th>Current</th><th>PSI</th><th>PSI bar</th><th>Status</th></tr></thead>
+        <tbody><tr><td>G1</td><td>10.9399</td><td>10.7848</td><td>0.0062</td><td><div class='bar'><span class='stable' style='width:2.5%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>studytime</td><td>2.038</td><td>1.6835</td><td>0.3281</td><td><div class='bar'><span class='alert' style='width:100%'></span></div></td><td><span class='badge alert'>drift alert</span></td></tr>
+<tr><td>failures</td><td>0.3323</td><td>0.3418</td><td>0.0261</td><td><div class='bar'><span class='stable' style='width:10.4%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>absences</td><td>5.538</td><td>17.7848</td><td>4.5734</td><td><div class='bar'><span class='alert' style='width:100%'></span></div></td><td><span class='badge alert'>drift alert</span></td></tr>
+<tr><td>internet</td><td>0.8323</td><td>0.5443</td><td>0.4101</td><td><div class='bar'><span class='alert' style='width:100%'></span></div></td><td><span class='badge alert'>drift alert</span></td></tr>
+<tr><td>famsup</td><td>0.6234</td><td>0.5696</td><td>0.012</td><td><div class='bar'><span class='stable' style='width:4.8%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>schoolsup</td><td>0.1329</td><td>0.1139</td><td>0.0033</td><td><div class='bar'><span class='stable' style='width:1.3%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>paid</td><td>0.4873</td><td>0.3418</td><td>0.088</td><td><div class='bar'><span class='stable' style='width:35.2%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>higher</td><td>0.9399</td><td>0.9873</td><td>0.0763</td><td><div class='bar'><span class='stable' style='width:30.5%'></span></div></td><td><span class='badge stable'>stable</span></td></tr>
+<tr><td>health</td><td>3.5665</td><td>3.5063</td><td>0.0061</td><td><div class='bar'><span class='stable' style='width:2.4%'></span></div></td><td><span class='badge stable'>stable</span></td></tr></tbody>
+      </table>
+      </div>
+    </section>
+    
+
+  <section class="card">
+    <h2>Monitoring actions</h2>
+    <ul><li>Check /health and /metrics regularly.</li>
+<li>Review input distributions and prediction rates for each new student cohort.</li>
+<li>Investigate any feature with PSI above 0.25 before trusting predictions.</li>
+<li>Collect approved local outcome data and retrain only after validation and fairness review.</li>
+<li>Keep a human decision-maker in the loop; predictions offer support, never punishment.</li></ul>
+  </section>
+</main>
+</body>
+</html>
